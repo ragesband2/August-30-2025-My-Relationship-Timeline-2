@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Ex Relationships Timeline</title>
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #45b7d8;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #e3f2fd 100%);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: var(--text-color);
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        tr:hover td {
+            background: rgba(255, 107, 107, 0.05);
+            transform: translateX(5px);
+        }
+
+        .ex-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1em;
+        }
+
+        .details-section {
+            display: none;
+            background: #f8f9fa;
+            padding: 20px;
+            border-top: 2px solid var(--accent-color);
+            animation: slideDown 0.5s ease forwards;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .details-content {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .image-container {
+            flex: 0 0 200px;
+            height: 150px;
+            overflow: hidden;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .ex-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 2s ease, box-shadow 2s ease;
+        }
+
+        .glow-effect {
+            animation: glowCycle 3s infinite alternate;
+        }
+
+        @keyframes glowCycle {
+            0% { box-shadow: 0 0 20px var(--primary-color); }
+            33% { box-shadow: 0 0 20px var(--secondary-color); }
+            66% { box-shadow: 0 0 20px var(--accent-color); }
+            100% { box-shadow: 0 0 20px var(--primary-color); }
+        }
+
+        .hue-shift {
+            filter: hue-rotate(90deg) saturate(1.5);
+        }
+
+        .play-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .play-button:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .theme-box {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .theme-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .details-content {
+                flex-direction: column;
+            }
+            
+            .image-container {
+                flex: none;
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My Relationship Timeline</h1>
+            <p class="subtitle">Click on any relationship to explore details and hear my story</p>
+        </header>
+
+        <div class="table-container">
+            <table id="relationshipTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Relationship</th>
+                        <th>Period</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Ex 1 -->
+                    <tr data-ex="1">
+                        <td class="ex-number">1st Ex</td>
+                        <td>Puppy Love</td>
+                        <td>Grade 9</td>
+                        <td>Closed</td>
+                    </tr>
+                    
+                    <!-- Ex 2 -->
+                    <tr data-ex="2">
+                        <td class="ex-number">2nd Ex</td>
+                        <td>Senior High Crush</td>
+                        <td>Grade 12</td>
+                        <td>Closed</td>
+                    </tr>
+                    
+                    <!-- Ex 3 -->
+                    <tr data-ex="3">
+                        <td class="ex-number">3rd Ex</td>
+                        <td>College Third Party</td>
+                        <td>LPU</td>
+                        <td>Closed</td>
+                    </tr>
+                    
+                    <!-- Ex 4 -->
+                    <tr data-ex="4">
+                        <td class="ex-number">4th Ex</td>
+                        <td>Red Flag Relationship</td>
+                        <td></td>
+                        <td>Closed</td>
+                    </tr>
+                    
+                    <!-- Ex 5 -->
+                    <tr data-ex="5">
+                        <td class="ex-number">5th Ex</td>
+                        <td>Intramuros Breakup</td>
+                        <td></td>
+                        <td>Closed</td>
+                    </tr>
+                    
+                    <!-- Ex 6 -->
+                    <tr data-ex="6">
+                        <td class="ex-number">6th Ex</td>
+                        <td>Lavanderia Confession</td>
+                        <td>PLM Nursing</td>
+                        <td>Closed</td>
+                    </tr>
+                    
+                    <!-- Ex 7 -->
+                    <tr data-ex="7">
+                        <td class="ex-number">7th Ex</td>
+                        <td>Whiskey Gift</td>
+                        <td></td>
+                        <td>Closed</td>
+                    </tr>
+                    
+                    <!-- Ex 8 -->
+                    <tr data-ex="8">
+                        <td class="ex-number">8th Ex</td>
+                        <td>Freedom Wall Bully</td>
+                        <td>College Year 3</td>
+                        <td>Closed</td>
+                    </tr>
+                    
+                    <!-- Ex 9 -->
+                    <tr data-ex="9">
+                        <td class="ex-number">9th Ex (Z-Axis)</td>
+                        <td>Party Revenge</td>
+                        <td>4th Year Sem 2</td>
+                        <td>Closed</td>
+                    </tr>
+                    
+                    <!-- Ex 10 -->
+                    <tr data-ex="10">
+                        <td class="ex-number">10th Ex</td>
+                        <td>Friendzone Journey</td>
+                        <td>UE & SM Manila</td>
+                        <td>Closed</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="detailsContainer"></div>
+
+        <div class="theme-box">
+            <div class="theme-title">Key Themes in My Story:</div>
+            <ul style="margin-left: 20px;">
+                <li><strong>Hindi Nakamove On:</strong> 9 years stuck on Grade 9 ex</li>
+                <li><strong>Polygamy vs. Monogamy:</strong> Ongoing internal conflict</li>
+                <li><strong>Revenge & Closure:</strong> Made Z-Axis look foolish for healing</li>
+                <li><strong>Future Plans:</strong> Ambitious jowa goals (88 → 100 → millions)</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>Each relationship tells a story ❤️ Click to listen to my journey</p>
+        </footer>
+    </div>
+
+    <script>
+        // Relationship data
+        const relationships = {
+            1: {
+                title: "First Ex: Puppy Love",
+                period: "Grade 9",
+                details: "Naging puppy love/crush lang. Hindi pa matured ang eks, kaya hindi nagtagal.",
+                image: "https://picsum.photos/seed/ex1/400/300.jpg"
+            },
+            2: {
+                title: "Second Ex: Senior High Crush",
+                period: "Grade 12",
+                details: "Nagtapos ng high school. Sinabi ng eks na \"self-love muna,\" pero sinadya mong gamitin siya. Hindi ka agad nahulog dahil crush/puppy love lang din ito para sa iyo.",
+                image: "https://picsum.photos/seed/ex2/400/300.jpg"
+            },
+            3: {
+                title: "Third Ex: College Third Party",
+                period: "LPU",
+                details: "May third party na. Sinabihan kang \"iwan niya yung eks, hanap ka iba.\" Pero hindi mo pa rin nakamove on sa unang eks.",
+                image: "https://picsum.photos/seed/ex3/400/300.jpg"
+            },
+            4: {
+                title: "Fourth Ex: Red Flag Relationship",
+                period: "",
+                details: "Hindi makamove on sa pangatlo. Ayaw niyang may third party. Red flag para sa iyo dahil nanliligaw ka kahit ayaw mo mag-commit. Mayroon ding issue sa eks na mayroong kasintahan.",
+                image: "https://picsum.photos/seed/ex4/400/300.jpg"
+            },
+            5: {
+                title: "Fifth Ex: Intramuros Breakup",
+                period: "",
+                details: "Sa Intramuros. Nag sabi kang \"I love you\" kahit may boyfriend pa siya. Nag break siya sa kasintahan para sa iyo. Hindi mo alam kung sino mas mahal mo: siya o ang eks na may third party.",
+                image: "https://picsum.photos/seed/ex5/400/300.jpg"
+            },
+            6: {
+                title: "Sixth Ex: Lavanderia Confession",
+                period: "PLM Nursing",
+                details: "Sa lavanderia. Sinabi mo \"mahal kita\" kahit minadali. Nasa PLM siya, nag-aaral ng nursing. Hindi mo siya mahal; hindi mo pa rin nakamove on sa eks mula noong 9 taon.",
+                image: "https://picsum.photos/seed/ex6/400/300.jpg"
+            },
+            7: {
+                title: "Seventh Ex: Whiskey Gift",
+                period: "",
+                details: "Binigay mo ang whiskey ni Alfonso. Sinabi mo \"I love you,\" pero hindi mo pa rin nakamove on sa eks. Nag sarado agad ang pintuan—mayroon ding third party.",
+                image: "https://picsum.photos/seed/ex7/400/300.jpg"
+            },
+            8: {
+                title: "Eighth Ex: Freedom Wall Bully",
+                period: "College Year 3",
+                details: "Sa college (3rd year). Nabully ka sa freedom wall dahil walang kayo (mayroon pala siyang kasintahan). Sinabi niya \"walang forever.\"",
+                image: "https://picsum.photos/seed/ex8/400/300.jpg"
+            },
+            9: {
+                title: "Ninth Ex (Z-Axis): Party Revenge",
+                period: "4th Year Sem 2",
+                details: "Sa party ng 4th year, 2nd sem. Ang huling \"pag-ibig\" mo. Crush mo siya kahit hindi pa siya handa. Nakamove on ka sa monogamy (unang eks) at natutunan mo ang rational thinking. Ginawa mo siyang \"tanga\" para wasakin siya—nagkaroon ng bagong kasintahan.",
+                image: "https://picsum.photos/seed/ex9/400/300.jpg"
+            },
+            10: {
+                title: "Tenth Ex: Friendzone Journey",
+                period: "UE & SM Manila",
+                details: "Isa-isa lang siyang nagkaroon ng eks boyfriend. Pinagusapan niya ang nakaraan (unang eks) kahit nahirapan ka mag-move on sa monogamy. Gusto mo na ng polygamy—mahalin mo sila kasi gusto mo. Friendzoned ka niya (sa UE), pero nakamove on ka dahil friendzones lang niya sa SM Manila.",
+                image: "https://picsum.photos/seed/ex10/400/300.jpg"
+            }
+        };
+
+        // Text-to-speech setup
+        const synth = window.speechSynthesis;
+
+        function speakText(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Try to get a female voice
+            const voices = synth.getVoices();
+            const femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.lang === 'tl-PH');
+            if (femaleVoice) {
+                utterance.voice = femaleVoice;
+            }
+            
+            synth.speak(utterance);
+        }
+
+        // Table interaction
+        document.getElementById('relationshipTable').addEventListener('click', function(e) {
+            const row = e.target.closest('tr[data-ex]');
+            if (!row) return;
+            
+            const exNumber = row.dataset.ex;
+            showDetails(exNumber);
+        });
+
+        function showDetails(exNumber) {
+            const relationship = relationships[exNumber];
+            const container = document.getElementById('detailsContainer');
+            
+            container.innerHTML = `
+                <div class="details-section" id="details-${exNumber}">
+                    <h2>${relationship.title}</h2>
+                    <div class="details-content">
+                        <div class="image-container">
+                            <img src="${relationship.image}" alt="Ex ${exNumber} relationship" class="ex-image" id="image-${exNumber}">
+                        </div>
+                        <div>
+                            <p><strong>Period:</strong> ${relationship.period}</p>
+                            <p>${relationship.details}</p>
+                            <button class="play-button" onclick="speakText('${relationship.details.replace(/'/g, "\\'")}')">
+                                🔊 Listen to My Story
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Apply visual effects after a short delay
+            setTimeout(() => {
+                const img = document.getElementById(`image-${exNumber}`);
+                img.classList.add('glow-effect', 'hue-shift');
+                
+                // Remove effects after 2 seconds
+                setTimeout(() => {
+                    img.classList.remove('glow-effect', 'hue-shift');
+                }, 2000);
+            }, 500);
+        }
+
+        // Initialize speech synthesis voices
+        window.addEventListener('load', () => {
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = () => {};
+            }
+        });
+    </script>
+</body>
+</html>
